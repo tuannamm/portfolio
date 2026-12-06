@@ -1,6 +1,6 @@
 import {
   siTypescript, siReact, siNodedotjs, siNestjs, siExpress, siMongodb,
-  siRedis, siRabbitmq, siGo, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry,
+  siRedis, siRabbitmq, siGo, siGin, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry,
   type SimpleIcon,
 } from 'simple-icons';
 import type { SkillGroup } from './types';
@@ -9,14 +9,14 @@ export const skills: SkillGroup[] = [
   { id: 'languages', items: ['TypeScript', 'Go'] },
   { id: 'database', items: ['MongoDB', 'Redis', 'Elasticsearch'] },
   { id: 'messaging', items: ['RabbitMQ', 'Kafka'] },
-  { id: 'backendFrontend', items: ['Node.js', 'NestJS', 'Express.js', 'REST API', 'gRPC', 'ReactJS'] },
+  { id: 'backendFrontend', items: ['Node.js', 'NestJS', 'Express.js', 'Gin', 'net/http', 'REST API', 'gRPC', 'ReactJS'] },
   { id: 'architecture', items: ['Microservices', 'Clean Architecture', 'Domain-Driven Design (DDD)', 'CQRS', 'Event-Driven Architecture'] },
   { id: 'devops', items: ['Docker', 'Kubernetes', 'CI/CD', 'Keycloak', 'OpenTelemetry'] },
 ];
 
 // Build-time mapping only: none of the icon packages reach the client.
 const brandIcons: Record<string, SimpleIcon> = {
-  'Node.js': siNodedotjs, NestJS: siNestjs, 'Express.js': siExpress,
+  'Node.js': siNodedotjs, NestJS: siNestjs, 'Express.js': siExpress, Gin: siGin,
   MongoDB: siMongodb, Redis: siRedis, Elasticsearch: siElasticsearch,
   RabbitMQ: siRabbitmq, Kafka: siApachekafka, Go: siGo,
   ReactJS: siReact, TypeScript: siTypescript, Docker: siDocker,
@@ -42,6 +42,7 @@ function darkBrandColor(hex: string): string {
 
 // Concepts have no brand logo; each gets its own neutral diagram.
 const conceptPaths: Record<string, string> = {
+  'net/http': '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
   gRPC: '<path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5"/>',
   'REST API': '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
   Microservices: '<rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="6" rx="1"/><path d="M8 5h8M5 8v4h14V8m-7 4v4"/>',
