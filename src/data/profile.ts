@@ -5,12 +5,12 @@ export const profile: Profile = {
   role: { en: 'Backend Software Engineer', vi: 'Kỹ sư phần mềm Backend' },
   about: [
     {
-      en: 'I am a backend engineer at DIGI-TEXX, where I build microservices that serve machine-learning models — detection, OCR and image processing — as REST APIs, using DDD, Clean Architecture and CQRS. I also act as project manager, coordinating AI engineers, backend developers and OPS in a team of 10.',
-      vi: 'Tôi là kỹ sư backend tại DIGI-TEXX, nơi tôi xây dựng các microservice phục vụ mô hình học máy — nhận diện, OCR và xử lý ảnh — dưới dạng REST API, áp dụng DDD, Clean Architecture và CQRS. Tôi đồng thời đảm nhận vai trò quản lý dự án, điều phối kỹ sư AI, lập trình viên backend và đội OPS trong một nhóm 10 người.',
+      en: 'I am a backend engineer who designs and builds reliable, scalable services, from clean API design to distributed systems and event-driven architectures. I care about maintainable code, sound architecture and systems that stay observable in production.',
+      vi: 'Tôi là kỹ sư backend chuyên thiết kế và xây dựng các dịch vụ ổn định, dễ mở rộng, từ thiết kế API sạch đến hệ thống phân tán và kiến trúc hướng sự kiện. Tôi chú trọng mã nguồn dễ bảo trì, kiến trúc vững chắc và hệ thống có khả năng quan sát tốt khi vận hành thực tế.',
     },
     {
-      en: 'I started as a Software Engineer Intern at AONETEK, building an accounting system with Express.js, MongoDB and ReactJS. I graduated from the University of Science (GPA 3.50/4.00).',
-      vi: 'Tôi bắt đầu sự nghiệp với vị trí thực tập sinh kỹ sư phần mềm tại AONETEK, xây dựng hệ thống kế toán với Express.js, MongoDB và ReactJS. Tôi tốt nghiệp Trường Đại học Khoa học Tự nhiên (GPA 3,50/4,00).',
+      en: 'Beyond engineering, I enjoy collaborating across teams, from AI and backend to operations, to turn complex requirements into dependable products.',
+      vi: 'Ngoài kỹ thuật, tôi thích phối hợp giữa các nhóm, từ AI, backend đến vận hành, để biến những yêu cầu phức tạp thành sản phẩm đáng tin cậy.',
     },
   ],
   location: { en: 'Ho Chi Minh City, Vietnam', vi: 'TP. Hồ Chí Minh, Việt Nam' },
