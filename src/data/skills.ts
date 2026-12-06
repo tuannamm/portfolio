@@ -1,13 +1,13 @@
 import {
   siTypescript, siReact, siNodedotjs, siNestjs, siExpress, siMongodb,
-  siRedis, siRabbitmq, siGo, siGin, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry, siGrafana, siPrometheus,
+  siRedis, siRabbitmq, siGo, siGin, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry, siGrafana, siPrometheus, siPostgresql, siMariadb,
   type SimpleIcon,
 } from 'simple-icons';
 import type { SkillGroup } from './types';
 
 export const skills: SkillGroup[] = [
   { id: 'languages', items: ['TypeScript', 'Go'] },
-  { id: 'database', items: ['MongoDB', 'Redis', 'Elasticsearch'] },
+  { id: 'database', items: ['PostgreSQL', 'MariaDB', 'MongoDB', 'Redis', 'Elasticsearch'] },
   { id: 'messaging', items: ['RabbitMQ', 'Kafka'] },
   { id: 'backendFrontend', items: ['Node.js', 'NestJS', 'Express.js', 'Gin', 'net/http', 'ReactJS'] },
   { id: 'architecture', items: ['REST API', 'gRPC', 'Microservices', 'Clean Architecture', 'Domain-Driven Design (DDD)', 'CQRS', 'Event-Driven Architecture'] },
@@ -21,7 +21,7 @@ const brandIcons: Record<string, SimpleIcon> = {
   RabbitMQ: siRabbitmq, Kafka: siApachekafka, Go: siGo,
   ReactJS: siReact, TypeScript: siTypescript, Docker: siDocker,
   Kubernetes: siKubernetes, Keycloak: siKeycloak, OpenTelemetry: siOpentelemetry,
-  Grafana: siGrafana, Prometheus: siPrometheus,
+  PostgreSQL: siPostgresql, MariaDB: siMariadb, Grafana: siGrafana, Prometheus: siPrometheus,
 };
 
 export interface SkillIcon {
