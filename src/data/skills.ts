@@ -1,15 +1,15 @@
 import {
   siTypescript, siReact, siNodedotjs, siNestjs, siExpress, siMongodb,
-  siRedis, siRabbitmq, siGo, siGin, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry, siGrafana, siPrometheus, siPostgresql, siMariadb, siCplusplus, siJavascript,
+  siRedis, siRabbitmq, siGo, siGin, siElasticsearch, siApachekafka, siDocker, siKubernetes, siKeycloak, siOpentelemetry, siGrafana, siPrometheus, siPostgresql, siMariadb, siOpensearch, siCplusplus, siJavascript,
   type SimpleIcon,
 } from 'simple-icons';
 import type { SkillGroup } from './types';
 
 export const skills: SkillGroup[] = [
   { id: 'languages', items: ['Go', 'TypeScript', 'JavaScript', 'C/C++'] },
-  { id: 'database', items: ['PostgreSQL', 'MariaDB', 'MongoDB', 'Redis', 'Elasticsearch'] },
+  { id: 'database', items: ['PostgreSQL', 'MariaDB', 'MongoDB', 'Redis', 'Elasticsearch', 'OpenSearch'] },
   { id: 'messaging', items: ['RabbitMQ', 'Kafka'] },
-  { id: 'backendFrontend', items: ['Node.js', 'NestJS', 'Express.js', 'Gin', 'net/http', 'ReactJS'] },
+  { id: 'backendFrontend', items: ['Gin', 'net/http', 'Node.js', 'NestJS', 'Express.js', 'ReactJS'] },
   { id: 'architecture', items: ['REST API', 'gRPC', 'Microservices', 'Clean Architecture', 'Domain-Driven Design (DDD)', 'CQRS', 'Event-Driven Architecture'] },
   { id: 'devops', items: ['Docker', 'Kubernetes', 'CI/CD', 'Keycloak', 'OpenTelemetry', 'Grafana', 'Prometheus'] },
 ];
@@ -21,7 +21,7 @@ const brandIcons: Record<string, SimpleIcon> = {
   RabbitMQ: siRabbitmq, Kafka: siApachekafka, Go: siGo,
   ReactJS: siReact, TypeScript: siTypescript, Docker: siDocker,
   Kubernetes: siKubernetes, Keycloak: siKeycloak, OpenTelemetry: siOpentelemetry,
-  JavaScript: siJavascript, 'C/C++': siCplusplus, PostgreSQL: siPostgresql, MariaDB: siMariadb, Grafana: siGrafana, Prometheus: siPrometheus,
+  OpenSearch: siOpensearch, JavaScript: siJavascript, 'C/C++': siCplusplus, PostgreSQL: siPostgresql, MariaDB: siMariadb, Grafana: siGrafana, Prometheus: siPrometheus,
 };
 
 export interface SkillIcon {
