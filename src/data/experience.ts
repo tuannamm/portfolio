@@ -6,7 +6,7 @@ export const experience: Job[] = [
   {
     company: 'DIGI-TEXX',
     logo: digiTexxLogo,
-    role: { en: 'Software Engineer – Project Manager', vi: 'Kỹ sư phần mềm – Quản lý dự án' },
+    role: { en: 'Software Engineer - Project Manager', vi: 'Kỹ sư phần mềm – Quản lý dự án' },
     start: '2023-06',
     end: '2026-12',
     bullets: [

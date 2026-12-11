@@ -31,7 +31,7 @@ export const projects: Project[] = [
     github: 'https://github.com/tuannamm/project-management',
   },
   {
-    title: 'DMS — Document Management System',
+    title: 'DMS - Document Management System',
     role: { en: 'Backend Developer', vi: 'Lập trình viên Backend' },
     description: {
       en: 'About 20 NestJS microservices behind a CQRS API Gateway for document and workflow management.',
