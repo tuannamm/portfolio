@@ -1,0 +1,19 @@
+---
+import { categories } from '../../data/blog';
+import { formatDate } from '../../lib/format';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import type { Post } from '../../lib/blog';
+
+interface Props { lang: Lang; post: Post; class?: string }
+const { lang, post, class: className = '' } = Astro.props;
+const t = useTranslations(lang);
+const { date, category, lang: postLang, draft } = post.data;
+---
+
+<div class:list={['flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted', className]}>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+  <span aria-hidden="true">·</span>
+  <span>{categories[category][lang]}</span>
+  {postLang !== lang && <span class="rounded-full border border-line px-2 font-semibold">{postLang.toUpperCase()}</span>}
+  {draft && <span class="rounded-full border border-dashed border-line-strong px-2">{t('blog.draft')}</span>}
+</div>

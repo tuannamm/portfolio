@@ -1,5 +1,5 @@
 ---
-import { useTranslations, localePath, type Lang } from '../i18n/ui';
+import { useTranslations, localePath, sectionHref, switchLocale, type Lang } from '../i18n/ui';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -8,13 +8,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+const { pathname } = Astro.url;
+const section = (id: string) => sectionHref(lang, pathname, id);
 const links = [
-  { id: 'about', label: t('nav.about') },
-  { id: 'skills', label: t('nav.skills') },
-  { id: 'experience', label: t('nav.experience') },
-  { id: 'projects', label: t('nav.projects') },
-  { id: 'education', label: t('nav.education') },
-  { id: 'contact', label: t('nav.contact') },
+  { href: section('about'), label: t('nav.about') },
+  { href: section('skills'), label: t('nav.skills') },
+  { href: section('experience'), label: t('nav.experience') },
+  { href: section('projects'), label: t('nav.projects') },
+  { href: section('education'), label: t('nav.education') },
+  { href: localePath(lang, 'blog/'), label: t('nav.blog') },
+  { href: section('contact'), label: t('nav.contact') },
 ];
 const ctrl =
   'inline-flex h-10 items-center justify-center rounded-full border border-line text-fg transition-all duration-300 hover:border-line-strong';
@@ -25,9 +28,9 @@ const ctrl =
     <a href={localePath(lang)} class="shrink-0 text-[0.71875rem] font-semibold text-fg whitespace-nowrap desk:font-normal min-[360px]:text-sm min-[480px]:text-base min-[768px]:text-2xl desk:justify-self-start desk:text-[1.125rem] min-[1440px]:text-[1.375rem]">{profile.name[lang]}</a>
 
     <nav aria-label={t('nav.primary')} class="hidden desk:block">
-      <ul class="flex items-center gap-3 text-lg min-[1440px]:gap-4 min-[1440px]:text-xl min-[1600px]:gap-8">
+      <ul class="flex items-center gap-2.5 whitespace-nowrap text-base min-[1280px]:gap-3 min-[1280px]:text-lg min-[1440px]:gap-4 min-[1440px]:text-xl min-[1600px]:gap-8">
         {links.map((l) => (
-          <li><a href={`#${l.id}`} class="text-fg">{l.label}</a></li>
+          <li><a href={l.href} class="text-fg">{l.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -39,7 +42,7 @@ const ctrl =
             <span aria-current="true" style="view-transition-name: lang-pill" class="rounded-full bg-accent px-1.5 py-1.5 min-[360px]:px-2 min-[480px]:px-3 text-accent-fg">{l.toUpperCase()}</span>
           ) : (
             <a
-              href={localePath(l)}
+              href={switchLocale(pathname, l)}
               hreflang={l}
               lang={l}
               data-lang-switch
@@ -74,7 +77,7 @@ const ctrl =
   <nav id="mobile-menu" aria-label={t('nav.primary')} hidden class="absolute right-[5%] top-full z-50 rounded-3xl border border-line bg-bg px-8 py-4 desk:hidden">
     <ul class="flex flex-col text-center text-2xl">
       {links.map((l) => (
-        <li><a href={`#${l.id}`} class="block py-3 text-fg">{l.label}</a></li>
+        <li><a href={l.href} class="block py-3 text-fg">{l.label}</a></li>
       ))}
     </ul>
   </nav>

@@ -1,0 +1,28 @@
+---
+import Card from '../ui/Card.astro';
+import Tag from '../ui/Tag.astro';
+import PostMeta from './PostMeta.astro';
+import { useTranslations, localePath, type Lang } from '../../i18n/ui';
+import type { Post } from '../../lib/blog';
+
+interface Props { lang: Lang; posts: Post[]; numbered?: boolean }
+const { lang, posts, numbered = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{posts.length === 0 && <p class="text-center">{t('blog.empty')}</p>}
+<ul class:list={['grid gap-4', !numbered && 'min-[700px]:grid-cols-2']}>
+  {posts.map((post) => (
+    <Card as="li" variant="color" class="relative flex flex-col gap-3 !text-left hover:!border-line-strong">
+      {numbered && <p class="text-xs font-semibold">{t('blog.part')} {post.data.seriesOrder}</p>}
+      <PostMeta lang={lang} post={post} />
+      <h2 class="text-lg leading-snug" lang={post.data.lang}>
+        <a href={localePath(lang, `blog/${post.id}/`)} class="text-fg after:absolute after:inset-0 after:rounded-[2rem]">{post.data.title}</a>
+      </h2>
+      <p class="text-sm" lang={post.data.lang}>{post.data.description}</p>
+      <div class="mt-auto flex flex-wrap gap-2">
+        {post.data.tags.map((tag) => <Tag>{tag}</Tag>)}
+      </div>
+    </Card>
+  ))}
+</ul>

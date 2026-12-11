@@ -1,0 +1,24 @@
+---
+import BlogLayout from '../../../../components/blog/BlogLayout.astro';
+import CategoryFilter from '../../../../components/blog/CategoryFilter.astro';
+import PostList from '../../../../components/blog/PostList.astro';
+import SectionHeading from '../../../../components/ui/SectionHeading.astro';
+import { categories, type Category } from '../../../../data/blog';
+import { getPosts, localeParams } from '../../../../lib/blog';
+import { useTranslations } from '../../../../i18n/ui';
+
+export function getStaticPaths() {
+  return localeParams.flatMap(({ locale, lang }) =>
+    (Object.keys(categories) as Category[]).map((category) => ({ params: { locale, category }, props: { lang, category } })),
+  );
+}
+const { lang, category } = Astro.props;
+const t = useTranslations(lang);
+const posts = (await getPosts()).filter((p) => p.data.category === category);
+---
+
+<BlogLayout lang={lang} title={categories[category][lang]}>
+  <SectionHeading eyebrow={t('blog.title')} title={categories[category][lang]} />
+  <CategoryFilter lang={lang} active={category} />
+  <PostList lang={lang} posts={posts} />
+</BlogLayout>

@@ -6,6 +6,20 @@ export const ui = {
   en: {
     'meta.skip': 'Skip to content',
 
+    'nav.blog': 'Blog',
+    'blog.eyebrow': 'Notes From My Journey',
+    'blog.title': 'Blog',
+    'blog.all': 'All',
+    'blog.allSeries': 'All series',
+    'blog.series': 'Series',
+    'blog.part': 'Part',
+    'blog.posts': 'posts',
+    'blog.prev': 'Previous part',
+    'blog.next': 'Next part',
+    'blog.back': 'Back to blog',
+    'blog.empty': 'No posts yet.',
+    'blog.draft': 'Draft',
+
     'nav.about': 'About',
     'nav.skills': 'Skills',
     'nav.experience': 'Career',
@@ -72,6 +86,20 @@ export const ui = {
   },
   vi: {
     'meta.skip': 'Bỏ qua đến nội dung',
+
+    'nav.blog': 'Blog',
+    'blog.eyebrow': 'Ghi chép trên hành trình',
+    'blog.title': 'Blog',
+    'blog.all': 'Tất cả',
+    'blog.allSeries': 'Tất cả series',
+    'blog.series': 'Series',
+    'blog.part': 'Phần',
+    'blog.posts': 'bài viết',
+    'blog.prev': 'Phần trước',
+    'blog.next': 'Phần sau',
+    'blog.back': 'Về trang blog',
+    'blog.empty': 'Chưa có bài viết nào.',
+    'blog.draft': 'Nháp',
 
     'nav.about': 'Giới thiệu',
     'nav.skills': 'Kỹ năng',
@@ -145,6 +173,17 @@ export function useTranslations(lang: Lang) {
   return function t(key: UIKey): string {
     return ui[lang][key] ?? ui[defaultLang][key];
   };
+}
+
+/** Plain anchor on the home page (keeps smooth scroll), full home path elsewhere. */
+export function sectionHref(lang: Lang, pathname: string, id: string): string {
+  const isHome = pathname.replace(/\/?$/, '/') === localePath(lang);
+  return isHome ? `#${id}` : localePath(lang, `#${id}`);
+}
+
+/** Same page in another language, e.g. '/vi/blog/' => '/blog/' */
+export function switchLocale(pathname: string, to: Lang): string {
+  return localePath(to) + pathname.replace(/^\/(vi(\/|$))?/, '');
 }
 
 /** Path for a given language, e.g. localePath('vi', '#about') => '/vi/#about' */

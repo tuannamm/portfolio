@@ -1,0 +1,21 @@
+---
+import { categories, type Category } from '../../data/blog';
+import { useTranslations, localePath, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; active?: Category | 'all' }
+const { lang, active = 'all' } = Astro.props;
+const t = useTranslations(lang);
+
+const items = [
+  { key: 'all', label: t('blog.all'), href: localePath(lang, 'blog/') },
+  ...Object.entries(categories).map(([key, name]) => ({ key, label: name[lang], href: localePath(lang, `blog/category/${key}/`) })),
+];
+const pill = 'btn !min-w-0 !px-4 !py-2 !text-sm';
+---
+
+<nav aria-label="Category" class="mb-8 flex flex-wrap justify-center gap-2">
+  {items.map((i) => (
+    <a href={i.href} aria-current={i.key === active ? 'page' : undefined} class:list={[pill, i.key === active ? 'btn-filled' : 'btn-project']}>{i.label}</a>
+  ))}
+  <a href={localePath(lang, 'blog/series/')} class={`${pill} btn-project !border-dashed`}>{t('blog.allSeries')} →</a>
+</nav>

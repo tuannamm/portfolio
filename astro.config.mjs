@@ -9,5 +9,6 @@ export default defineConfig({
     locales: ['en', 'vi'],
     routing: { prefixDefaultLocale: false },
   },
+  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } } },
   vite: { plugins: [tailwindcss()] },
 });

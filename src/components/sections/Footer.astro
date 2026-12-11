@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Lang } from '../../i18n/ui';
+import { useTranslations, localePath, sectionHref, type Lang } from '../../i18n/ui';
 import { profile } from '../../data/profile';
 
 interface Props { lang: Lang }
@@ -13,13 +13,14 @@ const links = [
   { id: 'projects', label: t('nav.projects') },
   { id: 'education', label: t('nav.education') },
   { id: 'contact', label: t('nav.contact') },
-];
+].map((l) => ({ href: sectionHref(lang, Astro.url.pathname, l.id), label: l.label }));
+links.splice(-1, 0, { href: localePath(lang, 'blog/'), label: t('nav.blog') });
 ---
 
 <footer class="container-page pb-10 pt-8">
   <nav aria-label={t('footer.nav')}>
     <ul class="flex flex-col items-center justify-center gap-2 text-base min-[600px]:flex-row min-[600px]:flex-wrap min-[600px]:gap-x-8 min-[600px]:gap-y-3 min-[600px]:text-xl desk:text-2xl">
-      {links.map((l) => <li><a href={`#${l.id}`}>{l.label}</a></li>)}
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
   </nav>
   <p class="mt-8 text-center">© {new Date().getFullYear()} {profile.name[lang]}. {t('footer.rights')}</p>

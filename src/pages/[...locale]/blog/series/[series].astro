@@ -1,0 +1,28 @@
+---
+import BlogLayout from '../../../../components/blog/BlogLayout.astro';
+import PostList from '../../../../components/blog/PostList.astro';
+import SectionHeading from '../../../../components/ui/SectionHeading.astro';
+import { series, type Series } from '../../../../data/blog';
+import { getPosts, inSeries, localeParams } from '../../../../lib/blog';
+import { useTranslations, localePath } from '../../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return localeParams.flatMap(({ locale, lang }) =>
+    (Object.keys(series) as Series[])
+      .filter((key) => inSeries(posts, key).length > 0)
+      .map((key) => ({ params: { locale, series: key }, props: { lang, seriesKey: key } })),
+  );
+}
+const { lang, seriesKey } = Astro.props;
+const t = useTranslations(lang);
+const info = series[seriesKey];
+const posts = inSeries(await getPosts(), seriesKey);
+---
+
+<BlogLayout lang={lang} title={info.title[lang]}>
+  <SectionHeading eyebrow={t('blog.series')} title={info.title[lang]} class="!mb-4" />
+  <p class="mb-8 text-center">{info.description[lang]}</p>
+  <PostList lang={lang} posts={posts} numbered />
+  <p class="mt-8 text-center"><a href={localePath(lang, 'blog/series/')}>← {t('blog.allSeries')}</a></p>
+</BlogLayout>

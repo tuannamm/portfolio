@@ -1,0 +1,33 @@
+---
+import BlogLayout from '../../../../components/blog/BlogLayout.astro';
+import Card from '../../../../components/ui/Card.astro';
+import SectionHeading from '../../../../components/ui/SectionHeading.astro';
+import { series, type Series } from '../../../../data/blog';
+import { getPosts, inSeries, localeParams } from '../../../../lib/blog';
+import { useTranslations, localePath } from '../../../../i18n/ui';
+
+export function getStaticPaths() {
+  return localeParams.map(({ locale, lang }) => ({ params: { locale }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts();
+const list = (Object.keys(series) as Series[])
+  .map((key) => ({ key, ...series[key], count: inSeries(posts, key).length }))
+  .filter((s) => s.count > 0);
+---
+
+<BlogLayout lang={lang} title={t('blog.series')}>
+  <SectionHeading eyebrow={t('blog.title')} title={t('blog.series')} />
+  {list.length === 0 && <p class="text-center">{t('blog.empty')}</p>}
+  <ul class="grid gap-4 min-[700px]:grid-cols-2">
+    {list.map((s) => (
+      <Card as="li" variant="color" class="relative flex flex-col gap-3 !text-left hover:!border-line-strong">
+        <p class="text-xs">{s.count} {t('blog.posts')}</p>
+        <h2 class="text-lg"><a href={localePath(lang, `blog/series/${s.key}/`)} class="text-fg after:absolute after:inset-0 after:rounded-[2rem]">{s.title[lang]}</a></h2>
+        <p class="text-sm">{s.description[lang]}</p>
+      </Card>
+    ))}
+  </ul>
+  <p class="mt-8 text-center"><a href={localePath(lang, 'blog/')}>← {t('blog.back')}</a></p>
+</BlogLayout>
