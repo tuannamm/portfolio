@@ -18,8 +18,14 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
     <ul class="grid grid-cols-1 gap-8 md:grid-cols-2" role="list">
       {projects.map((p) => (
         <Card as="li" variant="color" class="relative flex h-full flex-col items-center hover:border-line-strong">
-          <div class="absolute top-2 right-3 z-10 flex gap-2">
-            {p.github && <Button href={p.github} variant="project" class="min-w-0 bg-[var(--c-surface)] px-3 py-1 text-xs hover:bg-accent" external>{t('projects.source')}</Button>}
+          <div class="absolute top-3 right-2 z-10 flex gap-2">
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noopener noreferrer" class="grid size-8 place-items-center rounded-full border border-line-strong bg-[var(--c-surface)] text-fg hover:bg-accent hover:text-accent-fg" aria-label={`${t('projects.source')}: ${p.title}`} title={t('projects.source')}>
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+                </svg>
+              </a>
+            )}
             {p.demo && <Button href={p.demo} variant="project" class="min-w-0 bg-[var(--c-surface)] px-3 py-1 text-xs hover:bg-accent" external>{t('projects.demo')}</Button>}
           </div>
           <div class="relative w-[90%]" data-carousel>
