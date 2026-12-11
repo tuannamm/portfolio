@@ -15,10 +15,14 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container-page">
     <SectionHeading id="projects-title" eyebrow={t('projects.eyebrow')} title={t('projects.title')} />
-    <ul class="mx-auto grid max-w-5xl grid-cols-1 gap-8" role="list">
+    <ul class="grid grid-cols-1 gap-8 md:grid-cols-2" role="list">
       {projects.map((p) => (
-        <Card as="li" variant="color" class="flex flex-col items-center hover:border-line-strong">
-          <div class="relative w-[90%] max-w-2xl" data-carousel>
+        <Card as="li" variant="color" class="relative flex h-full flex-col items-center pt-16 hover:border-line-strong">
+          <div class="absolute top-3 right-4 flex gap-2">
+            {p.github && <Button href={p.github} variant="project" class="min-w-0 px-5 py-2 text-sm" external>{t('projects.source')}</Button>}
+            {p.demo && <Button href={p.demo} variant="project" class="min-w-0 px-5 py-2 text-sm" external>{t('projects.demo')}</Button>}
+          </div>
+          <div class="relative w-[90%]" data-carousel>
             <div class="flex snap-x snap-mandatory overflow-x-auto rounded-[2rem] [scrollbar-width:none] motion-safe:scroll-smooth">
               {p.images.map((src, i) => (
                 <a href={src} target="_blank" class="w-full shrink-0 cursor-zoom-in snap-center" aria-label={`${t('projects.view')}: ${p.title} (${i + 1}/${p.images.length})`} data-zoom>
@@ -37,17 +41,14 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
           {p.role && <p class="mb-2 text-sm font-semibold text-muted">{p.role[lang]}</p>}
           <p class="text-sm leading-relaxed text-muted">{p.description[lang]}</p>
           {p.highlights && (
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-left text-sm leading-relaxed text-pretty text-muted">
+            <ul class="mt-4 w-full list-disc space-y-2 pl-5 text-left text-sm leading-relaxed text-muted">
               {p.highlights.map((h) => <li>{h[lang]}</li>)}
             </ul>
           )}
+          <div class="flex-1"></div>
           <ul class="mt-5 flex flex-wrap justify-center gap-2" role="list">
             {p.tech.map((x) => <li><Tag>{x}</Tag></li>)}
           </ul>
-          <div class="flex flex-wrap justify-center gap-4 empty:hidden [&:not(:empty)]:mt-5">
-            {p.github && <Button href={p.github} variant="project" class="px-6 py-2 text-sm" external>{t('projects.source')}</Button>}
-            {p.demo && <Button href={p.demo} variant="project" class="px-6 py-2 text-sm" external>{t('projects.demo')}</Button>}
-          </div>
         </Card>
       ))}
     </ul>
