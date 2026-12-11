@@ -19,5 +19,5 @@ export const profile: Profile = {
     github: 'https://github.com/tuannamm',
     linkedin: 'https://www.linkedin.com/in/nguyentrantuannam',
   },
-  cvUrl: '/NguyenTranTuanNam_Backend_Engineer_CV.pdf',
+  cvUrl: '/NguyenTranTuanNam_Software_Engineer_CV.pdf',
 };
