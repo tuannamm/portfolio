@@ -2,8 +2,8 @@ import type { Project } from './types';
 
 export const projects: Project[] = [
   {
-    title: 'Digi Tracker — Project & Workflow Management Platform',
-    role: { en: 'Backend Developer', vi: 'Lập trình viên Backend' },
+    title: 'Project & Workflow Management Platform',
+    role: { en: 'Fullstack Developer', vi: 'Lập trình viên Fullstack' },
     description: {
       en: 'A microservices platform on NestJS built with Domain-Driven Design, Clean Architecture and CQRS.',
       vi: 'Nền tảng microservice trên NestJS xây dựng theo Domain-Driven Design, Clean Architecture và CQRS.',
