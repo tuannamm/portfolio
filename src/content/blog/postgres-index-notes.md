@@ -5,7 +5,6 @@ date: 2026-10-20
 lang: vi
 category: database
 tags: [postgresql, sql]
-draft: true # sample post: hidden from `npm run build`
 ---
 
 Đây là **bài viết mẫu** để bạn đánh giá giao diện.

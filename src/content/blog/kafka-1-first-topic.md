@@ -7,7 +7,6 @@ category: backend
 series: kafka-from-zero
 seriesOrder: 1
 tags: [kafka, java]
-draft: true # sample post: hidden from `npm run build`
 ---
 
 Đây là **bài viết mẫu** để bạn đánh giá giao diện. Hãy sửa hoặc xoá nó trước khi đăng bài thật.

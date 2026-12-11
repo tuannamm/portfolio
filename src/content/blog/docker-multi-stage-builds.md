@@ -5,7 +5,6 @@ date: 2026-12-05
 lang: en
 category: devops
 tags: [docker, ci-cd]
-draft: true # sample post: hidden from `npm run build`
 ---
 
 This is a **sample post** for reviewing the layout.

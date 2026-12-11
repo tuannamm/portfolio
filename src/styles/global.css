@@ -20,7 +20,6 @@
   --c-muted: rgb(85, 85, 85);        /* paragraphs */
   --c-line: #cfcfcf;                 /* card / container border */
   --c-line-strong: #9a9a9a;          /* project button / hover border */
-  --c-underline: rgb(181, 181, 181); /* link hover underline */
   --c-hover: rgb(128, 128, 128);     /* link hover text (grey) */
   --c-accent: rgb(53, 53, 53);       /* primary dark (buttons / borders) */
   --c-accent-fg: rgb(255, 255, 255);
@@ -35,7 +34,6 @@
   --c-muted: rgb(170, 170, 170);
   --c-line: #3d3d3d;
   --c-line-strong: #6e6e6e;
-  --c-underline: rgb(120, 120, 120);
   --c-hover: rgb(160, 160, 160);
   --c-accent: rgb(255, 255, 255);
   --c-accent-fg: rgb(0, 0, 0);
@@ -87,11 +85,11 @@
   p { color: var(--c-muted); }
   h1, h2, h3, h4 { font-weight: 600; }
   a {
-    transition: color 300ms ease, text-decoration-color 300ms ease;
+    transition: color 300ms ease;
   }
-  /* Links: black, no underline; hover grey + underline (not for buttons) */
-  a:where(:not(.btn)) { text-decoration: none; text-underline-offset: 1rem; text-decoration-color: var(--c-underline); }
-  a:where(:not(.btn)):hover { color: var(--c-hover); text-decoration: underline; }
+  /* Links: black, no underline; hover grey (not for buttons) */
+  a:where(:not(.btn)) { text-decoration: none; }
+  a:where(:not(.btn)):hover { color: var(--c-hover); }
   :focus-visible { outline: 2px solid var(--c-fg); outline-offset: 3px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
