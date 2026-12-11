@@ -15,9 +15,9 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container-page">
     <SectionHeading id="projects-title" eyebrow={t('projects.eyebrow')} title={t('projects.title')} />
-    <ul class="grid grid-cols-1 gap-8 md:grid-cols-2" role="list">
+    <ul class="grid grid-cols-1 gap-8 has-[details[open]]:items-start md:grid-cols-2" role="list">
       {projects.map((p) => (
-        <Card as="li" variant="color" class="flex h-full flex-col items-center hover:border-line-strong">
+        <Card as="li" variant="color" class="flex flex-col items-center hover:border-line-strong">
           <div class="relative w-[90%]" data-carousel>
             <div class="flex snap-x snap-mandatory overflow-x-auto rounded-[2rem] [scrollbar-width:none] motion-safe:scroll-smooth">
               {p.images.map((src, i) => (
@@ -36,19 +36,25 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
           <h3 class="my-4 text-2xl font-semibold text-fg">{p.title}</h3>
           {p.role && <p class="mb-2 text-sm font-semibold text-muted">{p.role[lang]}</p>}
           <p class="text-sm leading-relaxed text-muted">{p.description[lang]}</p>
-          {p.highlights && (
-            <ul class="mt-4 w-full list-disc space-y-2 pl-5 text-left text-sm leading-relaxed text-muted">
-              {p.highlights.map((h) => <li>{h[lang]}</li>)}
-            </ul>
-          )}
-          <div class="flex-1"></div>
-          <ul class="mt-5 flex flex-wrap justify-center gap-2" role="list">
+          <ul class="mt-4 flex flex-wrap justify-center gap-2" role="list">
             {p.tech.map((x) => <li><Tag>{x}</Tag></li>)}
           </ul>
-          <div class="flex flex-wrap justify-center gap-4 empty:hidden [&:not(:empty)]:mt-6">
-            {p.github && <Button href={p.github} variant="project" external>{t('projects.source')}</Button>}
-            {p.demo && <Button href={p.demo} variant="project" external>{t('projects.demo')}</Button>}
+          <div class="flex-1"></div>
+          <div class="flex flex-wrap justify-center gap-4 empty:hidden [&:not(:empty)]:mt-5">
+            {p.github && <Button href={p.github} variant="project" class="px-6 py-2 text-sm" external>{t('projects.source')}</Button>}
+            {p.demo && <Button href={p.demo} variant="project" class="px-6 py-2 text-sm" external>{t('projects.demo')}</Button>}
           </div>
+          {p.highlights && (
+            <details class="group mt-5 w-full border-t border-line pt-4">
+              <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-sm font-semibold text-fg [&::-webkit-details-marker]:hidden">
+                {t('projects.highlights')}
+                <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <ul class="mt-3 list-disc space-y-2 pl-5 text-left text-sm leading-relaxed text-muted">
+                {p.highlights.map((h) => <li>{h[lang]}</li>)}
+              </ul>
+            </details>
+          )}
         </Card>
       ))}
     </ul>

@@ -8,7 +8,7 @@ export const experience: Job[] = [
     logo: digiTexxLogo,
     role: { en: 'Software Engineer – Project Manager', vi: 'Kỹ sư phần mềm – Quản lý dự án' },
     start: '2023-06',
-    end: null,
+    end: '2026-12',
     bullets: [
       {
         en: 'Built backend microservices with Node.js/NestJS to serve ML models (detection, OCR, image processing) as REST APIs, separating services by domain (inference, data management, job orchestration) for independent deployment and scaling.',
