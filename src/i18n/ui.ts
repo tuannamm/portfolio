@@ -48,6 +48,10 @@ export const ui = {
     'projects.title': 'Projects',
     'projects.source': 'Source',
     'projects.demo': 'Live demo',
+    'projects.view': 'View image',
+    'projects.prev': 'Previous image',
+    'projects.next': 'Next image',
+    'projects.close': 'Close',
 
     'education.eyebrow': 'My Background',
     'education.title': 'Education & Certifications',
@@ -111,6 +115,10 @@ export const ui = {
     'projects.title': 'Dự án',
     'projects.source': 'Mã nguồn',
     'projects.demo': 'Xem demo',
+    'projects.view': 'Xem ảnh',
+    'projects.prev': 'Ảnh trước',
+    'projects.next': 'Ảnh sau',
+    'projects.close': 'Đóng',
 
     'education.eyebrow': 'Nền tảng của tôi',
     'education.title': 'Học vấn & Chứng chỉ',

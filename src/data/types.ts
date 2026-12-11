@@ -38,7 +38,7 @@ export interface Project {
   tech: string[];
   github?: string;
   demo?: string;
-  image: string;
+  images: string[];
 }
 
 export interface Degree {

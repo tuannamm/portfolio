@@ -27,7 +27,8 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Microservices', 'NestJS', 'DDD', 'RabbitMQ', 'Kubernetes', 'Keycloak', 'OpenTelemetry'],
-    image: '/projects/digi-tracker.svg',
+    images: ['/projects/project-management.png', '/projects/pm-platform-architecture.png'],
+    github: 'https://github.com/tuannamm/project-management',
   },
   {
     title: 'DMS — Document Management System',
@@ -55,6 +56,6 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Microservices', 'NestJS', 'CQRS', 'RabbitMQ', 'MongoDB', 'Redis'],
-    image: '/projects/dms.svg',
+    images: ['/projects/dms.svg'],
   },
 ];
