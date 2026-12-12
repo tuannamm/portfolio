@@ -59,11 +59,12 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
       ))}
     </ul>
   </div>
-  <dialog id="lightbox" class="m-auto max-h-none max-w-none bg-transparent backdrop:bg-black/85" data-lenis-prevent>
-    <form method="dialog">
+  <dialog id="lightbox" class="m-auto h-[90dvh] max-h-none w-[95vw] max-w-none bg-transparent backdrop:bg-black/85" data-lenis-prevent>
+    <form method="dialog" class="flex h-full flex-col-reverse gap-3 sm:flex-row">
       <button class="fixed top-4 right-4 size-10 cursor-pointer rounded-full bg-white text-2xl leading-none text-black" aria-label={t('projects.close')}>×</button>
-      <button class="block cursor-zoom-out" aria-label={t('projects.close')}>
-        <img alt="" class="max-h-[90dvh] max-w-[95vw] bg-white" />
+      <ul class="flex shrink-0 gap-2 overflow-auto p-1 sm:w-44 sm:flex-col" role="list" data-thumbs></ul>
+      <button class="flex min-h-0 min-w-0 flex-1 cursor-zoom-out items-center justify-center" aria-label={t('projects.close')}>
+        <img alt="" class="max-h-full max-w-full bg-white" data-full />
       </button>
     </form>
   </dialog>
@@ -75,7 +76,36 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
 
 <script>
   const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')!;
-  const full = lightbox.querySelector('img')!;
+  const full = lightbox.querySelector<HTMLImageElement>('[data-full]')!;
+  const thumbs = lightbox.querySelector<HTMLElement>('[data-thumbs]')!;
+  let links: HTMLAnchorElement[] = [];
+  let current = 0;
+
+  const show = (index: number) => {
+    current = (index + links.length) % links.length;
+    full.src = links[current].href;
+    full.alt = links[current].querySelector('img')!.alt;
+    thumbs.querySelectorAll('button').forEach((button, i) => {
+      button.ariaCurrent = String(i === current);
+      if (i === current) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  };
+
+  const thumb = (link: HTMLAnchorElement, i: number) => {
+    const img = document.createElement('img');
+    img.src = link.href;
+    img.alt = link.querySelector('img')!.alt;
+    img.className = 'aspect-video w-full bg-white object-contain';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'block w-28 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent opacity-60 hover:opacity-100 aria-[current=true]:border-white aria-[current=true]:opacity-100 sm:w-full';
+    button.append(img);
+    button.addEventListener('click', () => show(i));
+    const item = document.createElement('li');
+    item.className = 'shrink-0';
+    item.append(button);
+    return item;
+  };
 
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
     const track = carousel.firstElementChild as HTMLElement;
@@ -93,10 +123,20 @@ const arrow = 'absolute top-1/2 size-10 -translate-y-1/2 cursor-pointer rounded-
       // Modified clicks keep opening the image in a new tab.
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      full.src = link.href;
-      full.alt = link.querySelector('img')!.alt;
+      // The list holds only the images of the clicked project.
+      links = [...link.parentElement!.querySelectorAll<HTMLAnchorElement>('[data-zoom]')];
+      thumbs.replaceChildren(...links.map(thumb));
+      thumbs.hidden = links.length < 2;
       lightbox.showModal();
+      show(links.indexOf(link));
     });
+  });
+
+  lightbox.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    show(current + step);
   });
 
   // Clicks on the backdrop land on the dialog itself.
