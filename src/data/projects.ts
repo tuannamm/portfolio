@@ -27,7 +27,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Microservices', 'NestJS', 'DDD', 'RabbitMQ', 'Kubernetes', 'Keycloak', 'OpenTelemetry'],
-    images: ['/projects/project-management.png', '/projects/pm-platform-architecture.png'],
+    images: ['/projects/project-management.png', '/projects/pm-tasks-board.png', '/projects/pm-platform-architecture.png'],
     github: 'https://github.com/tuannamm/project-management',
   },
   {
