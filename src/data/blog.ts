@@ -8,6 +8,13 @@ export const categories = {
 };
 
 export const series = {
+  golang: {
+    title: { en: 'Golang series', vi: 'Series Golang' },
+    description: {
+      en: 'Learning Go step by step, from the basics to building backend services.',
+      vi: 'Học Go từng bước, từ cơ bản đến xây dựng dịch vụ backend.',
+    },
+  },
   'kafka-from-zero': {
     title: { en: 'Kafka from zero', vi: 'Học Kafka từ con số 0' },
     description: {

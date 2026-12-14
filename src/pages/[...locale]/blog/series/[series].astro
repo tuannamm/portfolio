@@ -6,12 +6,9 @@ import { series, type Series } from '../../../../data/blog';
 import { getPosts, inSeries, localeParams } from '../../../../lib/blog';
 import { useTranslations, localePath } from '../../../../i18n/ui';
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
+export function getStaticPaths() {
   return localeParams.flatMap(({ locale, lang }) =>
-    (Object.keys(series) as Series[])
-      .filter((key) => inSeries(posts, key).length > 0)
-      .map((key) => ({ params: { locale, series: key }, props: { lang, seriesKey: key } })),
+    (Object.keys(series) as Series[]).map((key) => ({ params: { locale, series: key }, props: { lang, seriesKey: key } })),
   );
 }
 const { lang, seriesKey } = Astro.props;
